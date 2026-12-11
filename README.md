@@ -2,6 +2,19 @@
 
 This repo contains the source for the documentation for the IGV desktop application. The documentation is Markdown based and the website is generated using the [MkDocs](https://www.mkdocs.org/) static site generator. 
 
+### Prerequisite: Conda
+
+The steps below require the `conda` command. If you don't have it, install [Miniforge](https://github.com/conda-forge/miniforge),
+a minimal conda distribution, then set up your shell and open a new terminal window:
+
+- macOS with [Homebrew](https://brew.sh/): `brew install --cask miniforge`
+- Other platforms: download and run the installer from the [Miniforge releases page](https://github.com/conda-forge/miniforge#install)
+- `conda init "$(basename "${SHELL}")"` to enable `conda activate` in your shell. Close and re-open the terminal afterwards.
+
+Any other conda distribution (Miniconda, Anaconda) will also work.
+
+### Building the site
+
 To get started, pull this repo and then:
 - `conda env create -f igv-docs-env.yml` to install the Conda environment with necessary dependencies.
 - `conda activate igv-docs` to activate the environment (the exact command might differ for Anaconda).
