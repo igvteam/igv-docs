@@ -24,23 +24,23 @@ document.addEventListener("DOMContentLoaded", function os() {
         const g = d && w.getParameter(d.UNMASKED_RENDERER_WEBGL) || ""
         if (g.match(/Apple/)) {
             console.log("Apple Silicon")
-            href = 'https://data.broadinstitute.org/igv/projects/downloads/3.0/IGV_MacApp_3.0_WithJava.zip'
+            href = 'https://igv.org/downloads/desktop/3.0/IGV_Mac_3.0.0.zip'
             imgAlt = 'MacApp Apple with java'
             imgSrc = '../img/DownloadYMacWithJavaApple.png'
         } else {
             console.log("Apple Intel")
-            href = "https://data.broadinstitute.org/igv/projects/downloads/3.0/IGV_MacAppIntel_3.0_WithJava.zip"
+            href = "https://igv.org/downloads/desktop/3.0/IGV_MacIntel_3.0.0.zip"
             imgAlt = "MacApp Intel with java"
             imgSrc = "../img/DownloadYMacWithJavaIntel.png"
         }
     } else if (osName.indexOf('Windows') !== -1 || cpu === 'amd64') {
         console.log("Windows")
-        href = "https://data.broadinstitute.org/igv/projects/downloads/3.0/IGV_Win_3.0-WithJava-installer.exe"
+        href = "https://igv.org/downloads/desktop/3.0/IGV_Win_3.0.0-installer.exe"
         imgAlt = "Windows snapshot with java"
         imgSrc = "../img/DownloadYWindowsWithJava.png"
     } else if (osName.indexOf('Linux') !== -1 || osName.indexOf('Ubuntu') !== -1) {
         console.log("Linux")
-        href = "https://data.broadinstitute.org/igv/projects/downloads/3.0/IGV_Linux_3.0_WithJava.zip"
+        href = "https://igv.org/downloads/desktop/3.0/IGV_Linux_3.0.0.zip"
         imgAlt = "Linux with Java"
         imgSrc = "../img/DownloadYLinuxWithJava.png"
     }
@@ -70,7 +70,7 @@ document.addEventListener("DOMContentLoaded", function os() {
 !!! note "Java4Shell and IGV"
     As of release 2.19.9, IGV bundles a version of Java that addresses the Java4Shell (CVE-2026-114938) vulnerability found in Java 17 and later. If you need to use an older version of IGV, the instructions [here]( https://github.com/igvteam/igv/tree/main/notes/java4shell) describe a workaround that bypasses the Java4Shell problem. NOTE: The risk for IGV is in general low. Also, the vulnerability only affects computers with certain Intel and AMD processors; Macs with Apple Silicon (M1 and later) are not affected and do not need the workaround.
 
-### IGV version 3.0
+### IGV version 3.0.0
 
 <div id="download_container"></div>
 
@@ -78,34 +78,36 @@ document.addEventListener("DOMContentLoaded", function os() {
 
 # All platforms
 
-**IGV requires Java 21 or greater as of IGV 2.19.1**. If you download one of the IGV versions that does not include Java, make sure you have Java 21 installed and in your path.
+**IGV requires Java 21 or greater as of IGV 2.19.1**. If you download the command-line version of IGV, make sure you have Java 21 installed and in your path.
+
+**Windows users:** Windows may warn you when you download and run the IGV installer. This is expected for a new release. Windows
+flags any installer that has not yet been downloaded by many people, and the warnings will stop appearing once
+the release has been in use for a while. IGV is safe to install provided you downloaded it from igv.org. See [here](ReleaseNotes/HelpInstallingOnWindows.md) for more details on installing IGV on Windows.
 
 **Mac users:** As of IGV 2.19.1, the IGV Mac apps require **MacOS 11 (Big Sur)** or greater.
  
-* To run **the latest IGV** on older MacOS versions, download and use the ***Command line IGV for all platforms*** option from the main [Download page](https://igv.org/doc/desktop/#DownloadPage/). 
-* To run **a working IGV Mac app** on older MacOS versions, download the [**2.18.4 Mac app**](https://data.broadinstitute.org/igv/projects/downloads/2.18/IGV_MacApp_2.18.4_WithJava.zip) (includes Java). Or load any IGV Mac app version 2.18.4 or earlier from the [IGV download archive](https://data.broadinstitute.org/igv/projects/downloads/).
+* To run **the latest IGV** on older MacOS versions, download and use the ***Command line IGV for all platforms*** option below. 
+* To run **an earlier working IGV Mac app** on older MacOS versions, download the [**2.18.4 Mac app**](https://igv.org/downloads/desktop/2.18/IGV_MacApp_2.18.4_WithJava.zip) (includes Java). Or load any IGV Mac app version 2.18.4 or earlier from the [IGV download archive](https://data.broadinstitute.org/igv/projects/downloads/desktop).
 <br>
 
 **Linux users:** The *IGV for Linux* download includes AdoptOpenJDK (now Eclipse Temurin) version 21 for x64 Linux. See their list of supported platforms [here](https://adoptium.net/supported-platforms/). If your platform is not on the "x64 Linux" list, or the packaged Java does not work on your version of Linux, download the *"Command line IGV for all platforms"* and use it with your own Java installation.
 <br> 
 
-[![MacApp Apple with java](img/DownloadYMacWithJavaApple.png){height=80}](https://data.broadinstitute.org/igv/projects/downloads/3.0/IGV_MacApp_3.0_WithJava.zip)
-[![MacApp Intel with java](img/DownloadYMacWithJavaIntel.png){height=80}](https://data.broadinstitute.org/igv/projects/downloads/3.0/IGV_MacAppIntel_3.0_WithJava.zip)
-[![MacApp no java](img/DownloadYMacNeedsJava21.png){height=80}](https://data.broadinstitute.org/igv/projects/downloads/3.0/IGV_MacApp_3.0.zip)
+[![MacApp Apple with java](img/DownloadYMacWithJavaApple.png){height=80}](https://igv.org/downloads/desktop/3.0/IGV_Mac_3.0.0.zip)
+[![MacApp Intel with java](img/DownloadYMacWithJavaIntel.png){height=80}](https://igv.org/downloads/desktop/3.0/IGV_MacIntel_3.0.0.zip)
 <br>
-[![Windows snapshot with java](img/DownloadYWindowsWithJava.png){height=80}](https://data.broadinstitute.org/igv/projects/downloads/3.0/IGV_Win_3.0-WithJava-installer.exe)
-[![Windows no java](img/DownloadYWindowsNoJava21.png){height=80}](https://data.broadinstitute.org/igv/projects/downloads/3.0/IGV_Win_3.0-installer.exe)
-<br>
-[![Linux with Java](img/DownloadYLinuxWithJava.png){height=80}](https://data.broadinstitute.org/igv/projects/downloads/3.0/IGV_Linux_3.0_WithJava.zip)
-<br>
-[![Command line no java](img/DownloadYCommandLineNoJava21.png){height=80}](https://data.broadinstitute.org/igv/projects/downloads/3.0/IGV_3.0.zip)
+[![Windows snapshot with java](img/DownloadYWindowsWithJava.png){height=80}](https://igv.org/downloads/desktop/3.0/IGV_Win_3.0.0-installer.exe)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+[![Linux with Java](img/DownloadYLinuxWithJava.png){height=80}](https://igv.org/downloads/desktop/3.0/IGV_Linux_3.0.0.zip)
+<br> &nbsp;
+[![Command line no java](img/DownloadYCommandLineNoJava21.png){height=80}](https://igv.org/downloads/desktop/3.0/IGV_3.0.0.zip)
 
 # Other releases of IGV Desktop
 
 
 **[Development snapshot build.](DownloadSnapshot.md)** Download page for the latest development snapshot; built at least nightly
 
-**[Archived releases.](https://data.broadinstitute.org/igv/projects/downloads/)** Old releases going back to IGV 2.0
+**[Archived releases.](https://igv.org/downloads/desktop/)** Old releases going back to IGV 2.0
 
 # Other versions of IGV
 

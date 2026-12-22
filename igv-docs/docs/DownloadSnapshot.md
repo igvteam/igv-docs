@@ -11,12 +11,11 @@ The page title should not go in the menu
 * is intended for advanced users only
 
 
-[![Windows snapshot with java](img/DownloadSnapshotWindowsWithJava.png){height=80}](https://data.broadinstitute.org/igv/projects/downloads/snapshot/IGV_Win_snapshot-WithJava-installer.exe) 
-[![Windows snapshot no java](img/DownloadSnapshotWindowsNeedsJava21.png){height=80}](https://data.broadinstitute.org/igv/projects/downloads/snapshot/IGV_Win_snapshot-installer.exe) 
+[![Windows snapshot with java](img/DownloadSnapshotWindowsWithJava.png){height=80}](https:igv.org/downloads/desktop/snapshot/IGV_Win_snapshot-installer.exe)
 <BR>
-[![Linux snapshot with Java](img/DownloadSnapshotLinux.png){height=80}](https://data.broadinstitute.org/igv/projects/downloads/snapshot/IGV_Linux_snapshot_WithJava.zip)
+[![Linux snapshot with Java](img/DownloadSnapshotLinux.png){height=80}](https:igv.org/downloads/desktop/snapshot/IGV_Linux_snapshot.zip)
 <BR>
-[![Command line snapshot no java](img/DownloadSnapshotCmdLineNeedsJava21.png){height=80}](https://data.broadinstitute.org/igv/projects/downloads/snapshot/IGV_snapshot.zip)
+[![Command line snapshot no java](img/DownloadSnapshotCmdLineNeedsJava21.png){height=80}](https:igv.org/downloads/desktop/snapshot/IGV_snapshot.zip)
 
 !!! Note "For Linux users:"
 The *"IGV snapshot for Linux"* download includes AdoptOpenJDK (now Eclipse Temurin) version 21 for x64 Linux. See their list of supported platforms [here](https://adoptium.net/supported-platforms/). If your platform is not on the "x64 Linux" list, or the packaged Java does not work on your version of Linux, download the *"IGV snapshot for command line use"* and use it with your own Java installation.

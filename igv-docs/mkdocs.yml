@@ -75,6 +75,8 @@ nav:
     - 2.10.x: ReleaseNotes/2.10.x.md
     - 2.9.x: ReleaseNotes/2.9.x.md
     - 2.8.x: ReleaseNotes/2.8.x.md
+    - Installing IGV on Windows: ReleaseNotes/HelpInstallingOnWindows.md
+
 
 - Getting Help: GettingHelp.md
 
