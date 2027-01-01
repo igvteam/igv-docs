@@ -32,10 +32,10 @@ To clear the current session:
 
 # Session autosave
 
-IGV can automatically save copies of your current session, so that you can recover it after a crash or pick up where you left off.
+IGV can automatically save recovery copies of your current session, so that you can recover it after a crash or pick up where you left off.
 
 !!! note " "
-    Autosave **does not update the session file you have open**. It only writes separate copies to the `igv/autosave` directory. To update your own session file, use *Sessions > Save Session*.
+    Autosave **does not update the session file you have open**. It only writes separate recovery copies to the `igv/autosave` directory. To update your own session file, use *Sessions > Save Session*.
 
 There are two kinds of autosave, which work independently of each other:
 
@@ -45,29 +45,31 @@ There are two kinds of autosave, which work independently of each other:
 | **When it saves**  | When you exit IGV                        | Every few minutes while IGV is running         |
 | **Files kept**     | One, overwritten each time you exit      | The most recent ones, up to a number you set   |
 
-To open an autosaved session, select it from the *Sessions > Autosaved Sessions* menu. If you then use *Sessions > Save Session*, IGV asks for a file name and does not overwrite the autosaved copy by default.
+To open a recovery copy, select it from the *Sessions > Recovered Sessions* menu. If you then use *Sessions > Save Session*, IGV asks for a file name and does not overwrite the recovery copy by default.
 
 IGV manages the files in the `igv/autosave` directory and may delete them. Save your own session files in a different directory.
 
-The autosave settings described below are in the *Session Autosave* section of the *General* tab in *File > Preferences*.
+The autosave settings described below are in the *Session Recovery* section of the *General* tab in *File > Preferences*.
+
+In IGV 3.0.0 and earlier, the menu is named *Autosaved Sessions*, the preferences section is named *Session Autosave*, and the settings are worded differently but work the same way.
 
 ## Autosave on exit
 When you exit IGV, a copy of your current session is saved to the `igv/autosave` directory with the name `exit_session_autosave.json`. Each time you exit IGV, that file is overwritten.
 
-**Autosave on exit is enabled by default.** To turn it off, uncheck *Automatically save session on exit*.
+**Autosave on exit is enabled by default.** To turn it off, uncheck *Save a recovery copy of the session on exit*.
 
 ## Timed autosave
 Timed autosave saves a new copy of your current session at regular intervals while IGV is running. If IGV closes unexpectedly, you can go back to one of these copies. The files are named with the local date and time of the save, for example `session_autosave_2026-12-03T15_54_08.681.json`.
 
 **Timed autosave is disabled by default.** Two settings control it:
 
-* *How many timed autosave session files to keep*: set this to 1 or more to turn on timed autosave. When there are more files than this, IGV deletes the oldest. The default, 0, turns timed autosave off.
-* *How often, in minutes, to autosave the current session*: the default is 10.
+* *Number of timed recovery copies to keep*: set this to 1 or more to turn on timed autosave. When there are more files than this, IGV deletes the oldest. The default, 0, turns timed autosave off.
+* *Minutes between recovery copies*: the default is 10.
 
 Restart IGV after turning on timed autosave or changing how often it saves.
 
 ## Autoload
-To have IGV open your last autosaved session when it starts, check *Load last autosaved session on startup*. This is off by default. IGV loads the most recent file in the `igv/autosave` directory. That is usually the session from when you last exited, or the last timed autosave if IGV closed unexpectedly and timed autosave was on.
+To have IGV open your last recovery copy when it starts, check *Reopen the most recent recovery copy on startup*. This is off by default. IGV loads the most recent file in the `igv/autosave` directory. That is usually the session from when you last exited, or the last timed autosave if IGV closed unexpectedly and timed autosave was on.
 
 This setting is ignored if you start IGV from the command line with a session file, data files, or a batch script.
 
