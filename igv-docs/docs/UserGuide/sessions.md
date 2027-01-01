@@ -55,89 +55,186 @@ IGV provides the option to automatically load your last autosave on startup.  Th
 
 # Session file format
 
-!!! note " "  
-    The following description is for IGV version 2.1 and greater
+IGV 3.0 and later save sessions in JSON format. This is the same format used by the IGV-Web app. You don't need to know the
+format to save and load sessions, but this section will help if you want to create or edit a session file by hand.
 
+!!! note " "
+    An easy way to start is to set up the tracks you want in IGV, save the session, and edit the saved file. Session files must be valid JSON, and the file name must end in `.json`.
 
- Session files describe the session in XML. If you wish to manually create or edit a session file, use the
-information below to better understand the components of each session file.
-
-### Session XML hierarchy
-
-```
-<Session>
-     <Resources>
-          <Resource>
-     <Panel>
-          <Track>
-              <DataRange>
-```
-
-### Session components
-#### Required
-These elements are required in a session file. All session files must follow XML standards.
-
-* _**<Session\>**_ Contains information about the general state of IGV when the session was saved
-    * _genome_ = The genome id.
-        * A file path or URL to an indexed fasta or .genome file can be used in place
-          of the genome id. The path can be absolute or relative to the parent directory of the session file.
-    * _locus_ = The genomic range selected when the session was saved
-    * _version_ = The session version (this must equal '3')
-* _**<Resources\>**_ An enclosing element for all Resource elements
-* _**<Resource\>**_ Contains the location and other important information for your data files
-    * _name_ = The name of the track for single track files
-    * _path_ = The file path or URL to the track file
-    * _index_ = An optional path or URL to an index file
-    * _url_ = An optional URL to associate with features of the track
-
-#### Optional 
-These elements are optional in a session file and are added by IGV to help determine the placement of the
-data and visual style choices.
-
-* _**<Panel\>**_ Contains information about the placement of Tracks in the visual panels
-    * _name_ = The display name for the Panel
-    * _height_ = The default height for the Panel
-    * _width_ = The default width for the Panel
-* **<Track\>** Details information about every track in a session
-    * _color_ = The default color for the data in the track
-    * _expand_ = Whether the track is expanded or not
-    * _height_ = The default height of the track
-    * _id_ = The id assigned by IGV to this track
-    * _name_ = The display name for the track
-    * _renderer_  = The renderer to be used with this Track (non-default)
-    * _visible_ = Whether the track is visible or loaded in the background
-    * _windowFunction_ = The function to be used when displaying data
-* _**<DataRange\>**_ A set of attributes used to determine the look of the Panel
-    * _baseline_ =
-    * _drawbaseline_ =
-    * _flipAxis_ =
-    * _maximum_ =
-    * _minimum_ =
-    * _type_ =
+IGV can still load the XML session files saved by earlier versions, but no longer saves them. To convert an XML session to JSON, load it and then save it.
 
 ### Example session file
 
-The XML below is an example of a simple session created by IGV.
+This session loads the hg38 genome, a signal track with a fixed data range, and a file of regions.
 
+```json
+{
+  "genome": "hg38",
+  "locus": "chr8:127,720,000-127,760,000",
+  "tracks": [
+    {
+      "name": "GM12878 H3K27ac",
+      "url": "https://www.encodeproject.org/files/ENCFF087YCU/@@download/ENCFF087YCU.bigWig",
+      "color": "200,0,0",
+      "height": 80,
+      "min": 0,
+      "max": 50
+    },
+    {
+      "name": "My regions",
+      "url": "data/regions.bed",
+      "displayMode": "EXPANDED"
+    }
+  ]
+}
 ```
-<?xml version="1.0" encoding="UTF-8"?>
-<Global genome="hg18" locus="All" version="3">
-  <Resources>
-    <Resource url="http://genome.cse.ucsc.edu/cgi-bin/hgTrackUi?g=rnaGene" label="RNA Genes" name="RNA Genes" path="http://www.broadinstitute.org/igvdata/annotations/hg18/rna\_genes.bed"/>
-    <Resource url="http://genome.cse.ucsc.edu/cgi-bin/hgTrackUi?g=wgRna" label="sno/miRNA" name="sno/miRNA" path="http://www.broadinstitute.org/igvdata/annotations/hg18/sno\_mirna.bed"/>
-  </Resources>
-  <Panel height="445" name="DataPanel" width="1000">
-    <Track color="0,0,178" colorScale="ContinuousColorScale;0.0;20.0;255,255,255;0,0,178" displayName="Non coding RNA" expand="false" height="45" id="http://www.broadinstitute.org/igvdata/annotations/hg18/rna\_genes.bed" name="RNA Genes" renderer="BASIC\_FEATURE" visible="true" windowFunction="count">
-      <DataRange baseline="0.0" drawBaseline="true" flipAxis="false" maximum="20.0" minimum="0.0" type="LINEAR"/>
-    </Track>
-    <Track color="0,0,178" colorScale="ContinuousColorScale;0.0;20.0;255,255,255;0,0,178" displayName="sno miRNA" expand="false" height="45" id="http://www.broadinstitute.org/igvdata/annotations/hg18/sno\_mirna.bed" name="sno/miRNA" renderer="BASIC\_FEATURE" visible="true" windowFunction="count">
-      <DataRange baseline="0.0" drawBaseline="true" flipAxis="false" maximum="20.0" minimum="0.0" type="LINEAR"/>
-    </Track>
-  </Panel>
-  <Panel height="65" name="FeaturePanel" width="1000">
-    <Track color="0,0,178" colorScale="ContinuousColorScale;0.0;20.0;255,255,255;0,0,178" displayName="RefSeq genes" expand="false" height="30" id="Genes" name="Genes" renderer="BASIC\_FEATURE" visible="true" windowFunction="count">
-      <DataRange baseline="0.0" drawBaseline="true" flipAxis="false" maximum="20.0" minimum="0.0" type="LINEAR"/>
-    </Track>
-  </Panel>
-</Global>
+
+### Session properties
+
+Either `genome` or `reference` is required. Everything else is optional.
+
+| Property     | Description |
+|--------------|-------------|
+| `genome`     | The ID of a genome, such as `"hg38"`, or the path or URL of a genome file. The genome's default annotation tracks are loaded automatically. |
+| `reference`  | A full definition of the reference genome, used in place of `genome`. See [Reference genome](#reference-genome) below. |
+| `locus`      | The genomic region to display, or `"All"` for the whole genome. |
+| `tracks`     | The list of tracks. See [Track properties](#track-properties) below. |
+| `roi`        | Regions of interest. See [Regions of interest](#regions-of-interest) below. |
+| `sampleinfo` | A list of sample information files, each with a `url`. |
+
+Files saved by IGV contain additional properties that record other display settings.
+
+### File locations
+
+The location of a file can be a URL or a local file path. Relative paths are relative to the directory that contains the session
+file, so you can move or share a session together with its data files. In the example above, `data/regions.bed` is in
+a `data` directory next to the session file.
+
+By default IGV saves local files with their full path. To save relative paths instead, check *Use relative paths when writing
+sessions* in the *General* tab in *File > Preferences*.
+
+Sessions that will be opened in the IGV-Web app must use URLs for all files.
+
+### Track properties
+
+| Property           | Description |
+|--------------------|-------------|
+| `url`              | The URL or file path of the track's data file. IGV saves local file paths as `path` instead. Both are accepted. |
+| `indexURL`         | The URL or file path of the index file. Only needed if the index is not in the same place as the data file with the standard name. |
+| `format`           | The file format, such as `"bed"` or `"bigwig"`. Only needed if IGV can't tell from the file name. |
+| `type`             | The track type, such as `"wig"`, `"annotation"`, or `"variant"`. Usually determined from the file. See also [Alignment files](#alignment-files) below. |
+| `name`             | The track name. |
+| `order`            | A number giving the track's position. Tracks with lower numbers are displayed first. If you leave it out of all tracks, they are displayed in the order listed. |
+| `color`            | The track color, as red, green, and blue values from 0 to 255: `"200,0,0"`. |
+| `altColor`         | The alternate color, in the same form. For numeric data, used for negative values. |
+| `height`           | The track height in pixels. |
+| `displayMode`      | `"COLLAPSED"`, `"EXPANDED"`, or `"SQUISHED"`. |
+| `visibilityWindow` | The largest region, in base pairs, for which features are displayed. |
+
+These properties apply to tracks of numeric data:
+
+| Property         | Description |
+|------------------|-------------|
+| `autoscale`      | `true` to scale the track to the data in view. This takes priority over `min` and `max`. |
+| `min`, `max`     | A fixed data range, used unless `autoscale` is `true`. |
+| `logScale`       | `true` for a log scale. |
+| `graphType`      | `"BAR_CHART"`, `"SCATTER_PLOT"`, `"LINE_PLOT"`, or `"HEATMAP"`. |
+| `windowFunction` | How values are summarized when zoomed out: `"mean"`, `"max"`, or `"min"`. |
+
+### Alignment files
+
+An alignment file such as a BAM or CRAM file can be displayed as up to three tracks: coverage, splice junctions, and alignments. To
+include more than one of these, add an entry for each to `tracks`, with the same `url` and a different `type`.
+
+```json
+{
+  "genome": "hg19",
+  "locus": "chr12:98,985,464-99,002,145",
+  "tracks": [
+    {
+      "type": "coverage",
+      "name": "Heart coverage",
+      "url": "https://raw.githubusercontent.com/igvteam/igv-data/refs/heads/main/data/tutorials/rna/heart_slc25a3.bam"
+    },
+    {
+      "type": "junction",
+      "name": "Heart junctions",
+      "url": "https://raw.githubusercontent.com/igvteam/igv-data/refs/heads/main/data/tutorials/rna/heart_slc25a3.bam"
+    },
+    {
+      "type": "alignment",
+      "name": "Heart",
+      "url": "https://raw.githubusercontent.com/igvteam/igv-data/refs/heads/main/data/tutorials/rna/heart_slc25a3.bam"
+    }
+  ]
+}
 ```
+
+### Overlaid tracks
+
+To overlay numeric tracks, use an entry with the type `"merged"` that contains its own list of `tracks`.
+
+```json
+{
+  "genome": "hg38",
+  "locus": "chr8:127,720,000-127,760,000",
+  "tracks": [
+    {
+      "type": "merged",
+      "name": "H3K27ac and H3K4me3",
+      "height": 80,
+      "tracks": [
+        {
+          "name": "H3K27ac",
+          "url": "https://www.encodeproject.org/files/ENCFF087YCU/@@download/ENCFF087YCU.bigWig",
+          "color": "200,0,0"
+        },
+        {
+          "name": "H3K4me3",
+          "url": "https://www.encodeproject.org/files/ENCFF452JBK/@@download/ENCFF452JBK.bigWig",
+          "color": "0,0,178"
+        }
+      ]
+    }
+  ]
+}
+```
+
+### Regions of interest
+
+Regions of interest are listed in `features`. Start positions are zero-based, as in a BED file. The `description` is optional.
+
+```json
+"roi": [
+  {
+    "features": [
+      {"chr": "chr8", "start": 127735000, "end": 127742000, "description": "MYC"}
+    ]
+  }
+]
+```
+
+### Reference genome
+
+When IGV saves a session it usually writes a `reference` property with the full genome definition, rather than a `genome` ID. You
+can also use `reference` to define your own genome, for example from a FASTA file and its index:
+
+```json
+{
+  "reference": {
+    "id": "my_genome",
+    "name": "My genome",
+    "fastaURL": "genome/my_genome.fa",
+    "indexURL": "genome/my_genome.fa.fai",
+    "tracks": [
+      {
+        "name": "Genes",
+        "url": "genome/genes.gff3"
+      }
+    ]
+  },
+  "tracks": []
+}
+```
+
+The other properties are described in [IGV reference genome JSON](../../FileFormats/Genomes/#igv-reference-genome-json). The `tracks` in `reference` are the genome's annotation tracks. Don't list them again in the session's own `tracks`.
